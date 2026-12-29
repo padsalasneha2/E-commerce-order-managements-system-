@@ -1,0 +1,401 @@
+PS D:\exam> & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 167
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> source D:\exam/e.sql;
+ERROR: 
+Unknown command '\e'.
+Query OK, 7 rows affected (0.06 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Database changed
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
++------------+-------------------+-------------+--------+----------------+------------+
+| product_id | product_name      | category    | price  | stock_quantity | added_date |
++------------+-------------------+-------------+--------+----------------+------------+
+|          1 | Laptop            | Electronics | 999.99 |             50 | 2023-01-15 |
+|          2 | Smartphone        | Electronics | 699.99 |            100 | 2023-02-10 |
+|          3 | Desk Chair        | Furniture   | 149.99 |             30 | 2023-03-05 |
+|          4 | Coffee Maker      | Appliances  |  89.99 |             20 | 2023-04-12 |
+|          5 | Bluetooth Speaker | Electronics |  49.99 |             75 | 2023-05-20 |
++------------+-------------------+-------------+--------+----------------+------------+
+5 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
++-------------+---------------+
+| category_id | category_name |
++-------------+---------------+
+|           1 | Electronics   |
+|           2 | Furniture     |
+|           3 | Appliances    |
++-------------+---------------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
++-------------+------+------------------------+--------------+--------------------------------+-------------------+
+| customer_id | name | email                  | phone_number | address                        | registration_date |
++-------------+------+------------------------+--------------+--------------------------------+-------------------+
+|           1 | raha | raha.doe@example.com   | 123-456-7890 | 123 Main St, City, State 12345 | 2023-01-15        |
+|           2 | mina | mina.smith@example.com | 098-765-4321 | 456 Oak Ave, Town, State 67890 | 2023-02-20        |
++-------------+------+------------------------+--------------+--------------------------------+-------------------+
+2 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
++----------+-------------+------------+--------------+-----------+
+| order_id | customer_id | order_date | total_amount | status    |
++----------+-------------+------------+--------------+-----------+
+|        1 |           1 | 2023-01-15 |      2149.97 | Delivered |
+|        2 |           2 | 2023-02-20 |       699.99 | Delivered |
+|        3 |           1 | 2023-03-05 |       269.97 | Pending   |
++----------+-------------+------------+--------------+-----------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 4 rows affected (0.00 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
++---------------+----------+------------+----------+----------+
+| order_item_id | order_id | product_id | quantity | subtotal |
++---------------+----------+------------+----------+----------+
+|             1 |        1 |          1 |        2 |  1999.98 |
+|             2 |        1 |          3 |        1 |   149.99 |
+|             3 |        2 |          2 |        1 |   699.99 |
+|             4 |        3 |          4 |        3 |   269.97 |
++---------------+----------+------------+----------+----------+
+4 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
++------------+----------+--------------+---------+----------------+----------------+
+| payment_id | order_id | payment_date | amount  | payment_method | payment_status |
++------------+----------+--------------+---------+----------------+----------------+
+|          1 |        1 | 2023-01-16   | 2149.97 | Credit Card    | Completed      |
+|          2 |        2 | 2023-02-21   |  699.99 | PayPal         | Completed      |
+|          3 |        3 | 2023-03-06   |  269.97 | Bank Transfer  | Pending        |
++------------+----------+--------------+---------+----------------+----------------+
+3 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
++-------------+----------+---------------+---------------+-----------------+
+| shipping_id | order_id | shipping_date | delivery_date | shipping_status |
++-------------+----------+---------------+---------------+-----------------+
+|           1 |        1 | 2023-01-17    | 2023-01-20    | Delivered       |
+|           2 |        2 | 2023-02-22    | 2023-02-25    | Delivered       |
+|           3 |        3 | 2023-03-07    | NULL          | In Transit      |
++-------------+----------+---------------+---------------+-----------------+
+3 rows in set (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Query OK, 3 rows affected (0.00 sec)
+
++------------+-------------------+-------------+--------+----------------+------------+
+| product_id | product_name      | category    | price  | stock_quantity | added_date |
++------------+-------------------+-------------+--------+----------------+------------+
+|          1 | Laptop            | Electronics | 999.99 |             50 | 2023-01-15 |
+|          2 | Smartphone        | Electronics | 699.99 |            100 | 2023-02-10 |
+|          3 | Desk Chair        | Furniture   | 149.99 |             30 | 2023-03-05 |
+|          4 | Coffee Maker      | Appliances  |  89.99 |             20 | 2023-04-12 |
+|          5 | Bluetooth Speaker | Electronics |  49.99 |             75 | 2023-05-20 |
+|          6 | Wireless Mouse    | Electronics |  29.99 |            147 | 2023-06-01 |
++------------+-------------------+-------------+--------+----------------+------------+
+6 rows in set (0.00 sec)
+
++-------------+-------+---------------------------+--------------+--------------------------------+-------------------+
+| customer_id | name  | email                     | phone_number | address                        | registration_date |
++-------------+-------+---------------------------+--------------+--------------------------------+-------------------+
+|           1 | raha  | raha.doe@example.com      | 123-456-7890 | 123 Main St, City, State 12345 | 2023-01-15        |
+|           2 | mina  | mina.smith@example.com    | 098-765-4321 | 456 Oak Ave, Town, State 67890 | 2023-02-20        |
+|           3 | veena | veena.johnson@example.com | 555-1234     | 789 Pine St, City, State 12345 | 2023-06-01        |
++-------------+-------+---------------------------+--------------+--------------------------------+-------------------+
+3 rows in set (0.00 sec)
+
++----------+-------------+------------+--------------+-----------+
+| order_id | customer_id | order_date | total_amount | status    |
++----------+-------------+------------+--------------+-----------+
+|        1 |           1 | 2023-01-15 |      2149.97 | Delivered |
+|        2 |           2 | 2023-02-20 |       699.99 | Delivered |
+|        3 |           1 | 2023-03-05 |       269.97 | Pending   |
+|        4 |           3 | 2023-06-01 |        89.97 | Pending   |
++----------+-------------+------------+--------------+-----------+
+4 rows in set (0.00 sec)
+
++---------------+----------+------------+----------+----------+
+| order_item_id | order_id | product_id | quantity | subtotal |
++---------------+----------+------------+----------+----------+
+|             1 |        1 |          1 |        2 |  1999.98 |
+|             2 |        1 |          3 |        1 |   149.99 |
+|             3 |        2 |          2 |        1 |   699.99 |
+|             4 |        3 |          4 |        3 |   269.97 |
+|             5 |        4 |          6 |        3 |    89.97 |
++---------------+----------+------------+----------+----------+
+5 rows in set (0.00 sec)
+
+Empty set (0.00 sec)
+
++-------------------+--------+
+| product_name      | price  |
++-------------------+--------+
+| Laptop            | 999.99 |
+| Smartphone        | 699.99 |
+| Desk Chair        | 149.99 |
+| Coffee Maker      |  89.99 |
+| Bluetooth Speaker |  49.99 |
++-------------------+--------+
+5 rows in set (0.00 sec)
+
+Empty set (0.00 sec)
+
+Empty set (0.00 sec)
+
+Empty set (0.00 sec)
+
++-------------+-------+---------------------------+--------------+--------------------------------+-------------------+
+| customer_id | name  | email                     | phone_number | address                        | registration_date |
++-------------+-------+---------------------------+--------------+--------------------------------+-------------------+
+|           1 | raha  | raha.doe@example.com      | 123-456-7890 | 123 Main St, City, State 12345 | 2023-01-15        |
+|           2 | mina  | mina.smith@example.com    | 098-765-4321 | 456 Oak Ave, Town, State 67890 | 2023-02-20        |
+|           3 | veena | veena.johnson@example.com | 555-1234     | 789 Pine St, City, State 12345 | 2023-06-01        |
++-------------+-------+---------------------------+--------------+--------------------------------+-------------------+
+3 rows in set (0.00 sec)
+
++------------+-------------------+-------------+--------+----------------+------------+
+| product_id | product_name      | category    | price  | stock_quantity | added_date |
++------------+-------------------+-------------+--------+----------------+------------+
+|          1 | Laptop            | Electronics | 999.99 |             50 | 2023-01-15 |
+|          2 | Smartphone        | Electronics | 699.99 |            100 | 2023-02-10 |
+|          3 | Desk Chair        | Furniture   | 149.99 |             30 | 2023-03-05 |
+|          4 | Coffee Maker      | Appliances  |  89.99 |             20 | 2023-04-12 |
+|          5 | Bluetooth Speaker | Electronics |  49.99 |             75 | 2023-05-20 |
+|          6 | Wireless Mouse    | Electronics |  29.99 |            147 | 2023-06-01 |
++------------+-------------------+-------------+--------+----------------+------------+
+6 rows in set (0.00 sec)
+
++-------------+--------------+
+| customer_id | total_orders |
++-------------+--------------+
+|           1 |            2 |
+|           2 |            1 |
+|           3 |            1 |
++-------------+--------------+
+3 rows in set (0.00 sec)
+
++----------------+---------------------+
+| product_name   | total_quantity_sold |
++----------------+---------------------+
+| Coffee Maker   |                   3 |
+| Wireless Mouse |                   3 |
+| Laptop         |                   2 |
+| Desk Chair     |                   1 |
+| Smartphone     |                   1 |
++----------------+---------------------+
+5 rows in set (0.00 sec)
+
++-----------------+
+| total_customers |
++-----------------+
+|               3 |
++-----------------+
+1 row in set (0.00 sec)
+
++---------------------+
+| average_order_value |
++---------------------+
+|          802.475000 |
++---------------------+
+1 row in set (0.00 sec)
+
+Query OK, 4 rows affected (0.04 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+Query OK, 5 rows affected (0.04 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+Query OK, 5 rows affected (0.05 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
++-------------------+---------------+
+| product_name      | category_name |
++-------------------+---------------+
+| Laptop            | Electronics   |
+| Smartphone        | Electronics   |
+| Desk Chair        | Furniture     |
+| Coffee Maker      | Appliances    |
+| Bluetooth Speaker | Electronics   |
+| Wireless Mouse    | Electronics   |
++-------------------+---------------+
+6 rows in set (0.00 sec)
+
+Empty set (0.00 sec)
+
+Empty set (0.00 sec)
+
+Empty set (0.00 sec)
+
++----------+-------------+------------+--------------+-----------+
+| order_id | customer_id | order_date | total_amount | status    |
++----------+-------------+------------+--------------+-----------+
+|        1 |           1 | 2023-01-15 |      2149.97 | Delivered |
+|        3 |           1 | 2023-03-05 |       269.97 | Pending   |
+|        2 |           2 | 2023-02-20 |       699.99 | Delivered |
+|        4 |           3 | 2023-06-01 |        89.97 | Pending   |
++----------+-------------+------------+--------------+-----------+
+4 rows in set (0.00 sec)
+
++-------------+-------------+
+| customer_id | total_spent |
++-------------+-------------+
+|           1 |     2419.94 |
++-------------+-------------+
+1 row in set (0.00 sec)
+
++------------+-------------------+-------------+-------+----------------+------------+
+| product_id | product_name      | category    | price | stock_quantity | added_date |
++------------+-------------------+-------------+-------+----------------+------------+
+|          5 | Bluetooth Speaker | Electronics | 49.99 |             75 | 2023-05-20 |
++------------+-------------------+-------------+-------+----------------+------------+
+1 row in set (0.00 sec)
+
++-------------+--------------+
+| order_month | total_orders |
++-------------+--------------+
+|           1 |            1 |
+|           2 |            1 |
+|           3 |            1 |
+|           6 |            1 |
++-------------+--------------+
+4 rows in set (0.00 sec)
+
+Empty set (0.00 sec)
+
++----------+----------------+
+| order_id | formatted_date |
++----------+----------------+
+|        1 | 15-01-2023     |
+|        2 | 20-02-2023     |
+|        3 | 05-03-2023     |
+|        4 | 01-06-2023     |
++----------+----------------+
+4 rows in set (0.00 sec)
+
++-------+
+| name  |
++-------+
+| raha  |
+| mina  |
+| veena |
++-------+
+3 rows in set (0.00 sec)
+
++---------------+
+| customer_name |
++---------------+
+| raha          |
+| mina          |
+| veena         |
++---------------+
+3 rows in set (0.00 sec)
+
++-------------+-------+---------------------------+
+| customer_id | name  | email                     |
++-------------+-------+---------------------------+
+|           1 | raha  | raha.doe@example.com      |
+|           2 | mina  | mina.smith@example.com    |
+|           3 | veena | veena.johnson@example.com |
++-------------+-------+---------------------------+
+3 rows in set (0.00 sec)
+
++-------------+-------------+---------------+
+| customer_id | total_spent | customer_rank |
++-------------+-------------+---------------+
+|           1 |     2419.94 |             1 |
+|           2 |      699.99 |             2 |
+|           3 |       89.97 |             3 |
++-------------+-------------+---------------+
+3 rows in set (0.00 sec)
+
++-------------+-----------------+--------------------+
+| order_month | monthly_revenue | cumulative_revenue |
++-------------+-----------------+--------------------+
+| 2023-01     |         2149.97 |            2149.97 |
+| 2023-02     |          699.99 |            2849.96 |
+| 2023-03     |          269.97 |            3119.93 |
+| 2023-06     |           89.97 |            3209.90 |
++-------------+-----------------+--------------------+
+4 rows in set (0.00 sec)
+
++----------+------------+---------------+
+| order_id | order_date | running_total |
++----------+------------+---------------+
+|        1 | 2023-01-15 |             1 |
+|        2 | 2023-02-20 |             2 |
+|        3 | 2023-03-05 |             3 |
+|        4 | 2023-06-01 |             4 |
++----------+------------+---------------+
+4 rows in set (0.00 sec)
+
++-------------+-------------+----------------+
+| customer_id | total_spent | loyalty_status |
++-------------+-------------+----------------+
+|           1 |     2419.94 | Bronze         |
+|           2 |      699.99 | Bronze         |
+|           3 |       89.97 | Bronze         |
++-------------+-------------+----------------+
+3 rows in set (0.00 sec)
+
++------------+----------------+------------+------------------+
+| product_id | product_name   | total_sold | product_category |
++------------+----------------+------------+------------------+
+|          1 | Laptop         |          2 | Regular          |
+|          2 | Smartphone     |          1 | Regular          |
+|          3 | Desk Chair     |          1 | Regular          |
+|          4 | Coffee Maker   |          3 | Regular          |
+|          6 | Wireless Mouse |          3 | Regular          |
++------------+----------------+------------+------------------+
+5 rows in set (0.00 sec)
+
+mysql> 
